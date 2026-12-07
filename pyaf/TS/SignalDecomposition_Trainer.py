@@ -322,8 +322,7 @@ class cSignalDecompositionTrainer:
                                 {"Signals" : [lSignal for (lSignal , sigdecs) in self.mSigDecBySplitAndTransform.items()],
                                  "Cores" : NCores}))
         if(self.mOptions.mParallelMode and NCores > 1):
-            from multiprocessing import Pool
-            pool = Pool(NCores)
+            pool = tsutil.create_process_pool(NCores)
         
             for res in pool.imap(run_model_selection_one_signal, args):
                 (lSignal, lBestModelName, lPerfDetails, lModelShortList) = res
@@ -356,8 +355,7 @@ class cSignalDecompositionTrainer:
                                 {"BestModels" : [(lSignal, lBestModel.mOutName) for (lSignal, lBestModel) in self.mBestModels.items()],
                                  "Cores" : NCores}))
         if(self.mOptions.mParallelMode and NCores > 1):
-            from multiprocessing import Pool
-            pool = Pool(NCores)
+            pool = tsutil.create_process_pool(NCores)
         
             for res in pool.imap(run_finalize_training_one_signal, args):
                 (lSignal, lBestModel) = res
@@ -415,8 +413,7 @@ class cSignalDecompositionTrainer:
                                                    "Cores" : NCores}))
         
         if(self.mOptions.mParallelMode and NCores > 1):
-            from multiprocessing import Pool
-            pool = Pool(NCores)
+            pool = tsutil.create_process_pool(NCores)
             for res in pool.imap(run_transform_thread, args):
                 lSignal = res.mName[0]
                 self.mSigDecBySplitAndTransform[lSignal][res.mName] = res.mSigDec;

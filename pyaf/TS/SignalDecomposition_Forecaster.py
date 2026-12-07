@@ -66,8 +66,7 @@ class cSignalDecompositionForecaster:
 
         NCores = min(len(args) , iDecomsposition.mOptions.mNbCores) 
         if(iDecomsposition.mOptions.mParallelMode and  NCores > 1):
-            from multiprocessing import Pool
-            pool = Pool(NCores)
+            pool = tsutil.create_process_pool(NCores)
         
             for res in pool.imap(forecast_one_signal, args):
                 (lTimeInfo, lForecastFrame_i) = res

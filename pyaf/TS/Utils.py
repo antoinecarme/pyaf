@@ -8,7 +8,7 @@
 # SPDX-License-Identifier: BSD-3-Clause ( https://spdx.org/licenses/BSD-3-Clause.html )
 
 
-import os
+import os, sys
 
 from datetime import datetime
 
@@ -138,3 +138,10 @@ def getVersions():
     
     # tsutil.print_pyaf_detailed_info([(k, lVersionDict[k]) for k in sorted(lVersionDict)]);
     return lVersionDict;
+
+def create_process_pool(n_cores):
+    import multiprocessing as mp
+    if(sys.platform != "win32"):
+        mp.set_start_method("fork", force=True)
+    pool = mp.Pool(n_cores)
+    return pool
