@@ -2,7 +2,7 @@
 PyAF (Python Automatic Forecasting)
 ===================================
 
-[![Github/CI/CD](https://github.com/antoinecarme/pyaf/actions/workflows/python-app.yml/badge.svg)](https://github.com/antoinecarme/pyaf/actions/workflows/python-app.yml)
+[![Github/CI/CD](https://github.com/antoinecarme/pyaf/actions/workflows/python-app.yml/badge.svg)](https://github.com/antoinecarme/pyaf/actions/workflows/python-app.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20931145.svg)](https://doi.org/10.5281/zenodo.20931145)
 
 PyAF is an Open Source Python library for Automatic Forecasting built on top of
 popular data science python modules: NumPy, SciPy, Pandas and scikit-learn.
@@ -206,6 +206,7 @@ The python code is not yet fully documented. This is a top priority (TODO).
 
 Communication
 ----------------
+PyAF is referenced as [doi: 10.5281/zenodo.20931145](https://zenodo.org/records/20931145). A [citation file format](CITATION.cff) description is available.
 
 Comments, appreciations, remarks, etc .... are welcome. Your feedback is
 welcome if you use this library in a project or a publication.
