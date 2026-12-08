@@ -314,7 +314,7 @@ class cSignalTransform_Differencing(cAbstractSignalTransform):
         return lResult
     
     def specific_invert(self, sig):
-        sig_cumsum = sig.cumsum();
+        sig_cumsum = pd.Series(sig).cumsum().values;
         sig_orig = sig_cumsum + self.mFirstValue;
         return sig_orig;
 
