@@ -177,10 +177,11 @@ class cModelSelector_Condorcet(cModelSelector_Voting):
 
     def filter_worst_criteria_values(self):
         # Condorecet method will give the same result and run faster if we remove the worst models.
+        lHigherIsBetter = tsperf.cPerf.higher_values_are_better(self.mOptions.mModelSelection_Criterion)
         lBestModels = []
         for h in range(self.mHorizon):
             lValues = [(k, v[h + 1]) for (k,v) in self.mCriteriaValues.items()]
-            lValues = sorted(lValues, key = lambda x : x[1])
+            lValues = sorted(lValues, key = lambda x : x[1], reverse = lHigherIsBetter)
             lBestModels = lBestModels + [k[0] for k in lValues[:self.mMaxCandidates]] # self.mMaxCandidates best for each horizon
         lBestModels = set(lBestModels)
         lDiscrededModels = [x for x in self.mCriteriaValues.keys() if x not in lBestModels]
