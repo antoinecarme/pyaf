@@ -1,7 +1,7 @@
 #     #####             ####   ######       PyAF
 #     ##  ##  ##   ##  ##  ##  ##           Python Automatic Forecasting
 #     #####    ## ##   ######  ####   
-#     ##        ##     ##  ##  ##           Version 5.x
+#     ##        ##     ##  ##  ##           Version 6.x
 #     ##       ##      ##  ##  ##           https://github.com/antoinecarme/pyaf
 #             ##
 # SPDX-FileCopyrightText: Copyright (c) (2017-) Antoine CARME <Antoine.Carme@outlook.com>
