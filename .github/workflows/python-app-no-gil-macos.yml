@@ -1,0 +1,90 @@
+name: PyAF build tests - NOGIL - MacOS
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: macos-latest
+
+    steps:
+    
+    - uses: actions/checkout@v6
+    - name: Setup upterm session
+      uses: owenthereal/action-upterm@v1
+      with:
+        limit-access-to-actor: true
+        detached: true
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.14t'
+    - name: Test Machine Info
+      run: |
+            df
+            uname -a
+    - name: Install dependencies
+      run: |
+        brew install libomp
+        brew install coreutils # macos needs this
+        python -m pip install --upgrade pip
+        pip install flake8 pytest xgboost
+        pip install -r requirements.txt
+        pip install --progress-bar off numpy scipy pandas scikit-learn matplotlib pydot jupyter xgboost ipython lightgbm statsmodels setproctitle urllib3 objgraph imageio imageio_ffmpeg
+    - name: Initial Cleanup
+      run : |
+            mkdir -p logs
+    - name: Check Installed Versions
+      run : |
+            export PYTHONPATH=$PYTHONPATH:.
+            export PYTHON_GIL=1
+            python ./tests/bugs/issue_36/display_version_info.py
+    - name: Basic Tests
+      run : |
+            export PYTHONPATH=$PYTHONPATH:.
+            export MKL_NUM_THREADS=1
+            export NUMEXPR_NUM_THREADS=1
+            export OMP_NUM_THREADS=1
+            export NUMEXPR_MAX_THREADS=8
+            export PYTHON_GIL=1
+            python tests/demos/demo1.py
+            python tests/func/test_ozone.py
+            python tests/func/test_air_passengers.py
+    - name: Build Tests
+      run : |
+            export PYTHONPATH=$PYTHONPATH:.
+            export MKL_NUM_THREADS=1
+            export NUMEXPR_NUM_THREADS=1
+            export OMP_NUM_THREADS=1
+            export NUMEXPR_MAX_THREADS=6
+            export PYTHON_GIL=1
+            alias timeout=gtimeout # macos needs this
+            make -f tests/Makefile -j 8 build-test 
+    - name: Error Summary
+      run : |
+            echo "ERROR_SUMMARY_START"
+            grep Error logs/*.log | grep -v ErrorMean  | grep -v ErrorStdDev  | grep -v ErrorMessage || true
+            echo "ERROR_SUMMARY_END"	  
+    - name: Build test logs artifacts
+      uses: actions/upload-artifact@v6
+      with:
+          name: build-test-report
+          path: logs/
+    - name: Build test outputs (forecast outputs + images + notebooks)
+      uses: actions/upload-artifact@v6
+      with:
+          name: build-test-output
+          path: outputs/
+    - name: Changed Logs
+      run : |
+            echo "CHANGED_LOGS_START"
+            grep -h EXEC_THIS logs/*.log.diff || true
+            echo "CHANGED_LOGS_END"
+    - name: Jupyter Notebooks
+      run : |
+            pip install .
+            make -f docs/Makefile -j 8 all
