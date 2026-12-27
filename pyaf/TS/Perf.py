@@ -16,7 +16,7 @@ from . import Utils as tsutil
 class cPerf:
 
     def higher_values_are_better(criterion):
-        return criterion in ["R2", "PEARSONR", "KendallTau", "KS", "MWU" , "AUC"]
+        return criterion in ["R2", "PEARSONR", "KendallTau", "MWU" , "AUC"]
 
     def __init__(self):
         self.mErrorStdDev = None;
