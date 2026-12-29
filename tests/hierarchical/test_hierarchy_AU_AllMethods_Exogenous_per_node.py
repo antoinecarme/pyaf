@@ -17,7 +17,7 @@ def create_exog_data(b1):
     lExogenousDataFrame['Date_second'] = lDate.dt.second
     lExogenousDataFrame['Date_minute'] = lDate.dt.minute
     lExogenousDataFrame['Date_hour'] = lDate.dt.hour
-    lExogenousDataFrame['Date_dayofweek'] = lDate.dt.dayofweek
+    lExogenousDataFrame['Date_day_of_week'] = lDate.dt.day_of_week
     lExogenousDataFrame['Date_day'] = lDate.dt.day
     lExogenousDataFrame['Date_dayofyear'] = lDate.dt.dayofyear
     lExogenousDataFrame['Date_month'] = lDate.dt.month

@@ -15,7 +15,7 @@ N = 10000
 df[lTimeVar + '_Hourly'] = pd.date_range('2000-1-1', periods=N, freq='1h')
 
 df['Hour'] =  df[lTimeVar + '_Hourly'].dt.hour
-df['Day'] =  df[lTimeVar + '_Hourly'].dt.dayofweek
+df['Day'] =  df[lTimeVar + '_Hourly'].dt.day_of_week
 df['Week'] =  df[lTimeVar + '_Hourly'].dt.day // 7
 
 
