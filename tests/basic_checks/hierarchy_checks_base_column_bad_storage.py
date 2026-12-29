@@ -32,4 +32,4 @@ def train_and_force_fail(b , error_message):
 
 b1 = tsds.load_AU_hierarchical_dataset();
 b1.mPastData['NSW'] = "BlaBla"
-train_and_force_fail(b1 , "PYAF_ERROR_HIERARCHY_BASE_SIGNAL_COLUMN_TYPE_NOT_ALLOWED 'NSW' 'object'")
+train_and_force_fail(b1 , "PYAF_ERROR_HIERARCHY_BASE_SIGNAL_COLUMN_TYPE_NOT_ALLOWED 'NSW' 'str'")
