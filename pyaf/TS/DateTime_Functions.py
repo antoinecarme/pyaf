@@ -58,20 +58,20 @@ class cDateTime_Helper:
         eDatePart.Second: lambda series : series.dt.second,
         eDatePart.Minute: lambda series : series.dt.minute,
         eDatePart.Hour:   lambda series : series.dt.hour,
-        eDatePart.DayOfWeek: lambda series : series.dt.dayofweek,
-        eDatePart.HourOfWeek: lambda series : series.dt.dayofweek * 24 + series.dt.hour,
-        eDatePart.TwoHourOfWeek: lambda series : series.dt.dayofweek * 12 + series.dt.hour // 2,
-        eDatePart.ThreeHourOfWeek: lambda series : series.dt.dayofweek * 8 + series.dt.hour // 3,
-        eDatePart.FourHourOfWeek: lambda series : series.dt.dayofweek * 6 + series.dt.hour // 4,
-        eDatePart.SixHourOfWeek: lambda series : series.dt.dayofweek * 4 + series.dt.hour // 6,
-        eDatePart.EightHourOfWeek: lambda series : series.dt.dayofweek * 3 + series.dt.hour // 8,
-        eDatePart.TwelveHourOfWeek: lambda series : series.dt.dayofweek * 2 + series.dt.hour // 12,
+        eDatePart.DayOfWeek: lambda series : series.dt.day_of_week,
+        eDatePart.HourOfWeek: lambda series : series.dt.day_of_week * 24 + series.dt.hour,
+        eDatePart.TwoHourOfWeek: lambda series : series.dt.day_of_week * 12 + series.dt.hour // 2,
+        eDatePart.ThreeHourOfWeek: lambda series : series.dt.day_of_week * 8 + series.dt.hour // 3,
+        eDatePart.FourHourOfWeek: lambda series : series.dt.day_of_week * 6 + series.dt.hour // 4,
+        eDatePart.SixHourOfWeek: lambda series : series.dt.day_of_week * 4 + series.dt.hour // 6,
+        eDatePart.EightHourOfWeek: lambda series : series.dt.day_of_week * 3 + series.dt.hour // 8,
+        eDatePart.TwelveHourOfWeek: lambda series : series.dt.day_of_week * 2 + series.dt.hour // 12,
         eDatePart.DayOfMonth: lambda series : series.dt.day,
         eDatePart.DayOfYear: lambda series : series.dt.dayofyear,
         eDatePart.MonthOfYear: lambda series : series.dt.month,
         eDatePart.WeekOfYear:  lambda series : cDateTime_Helper.get_week_of_year(series),
         eDatePart.WeekOfMonth: get_week_of_month,
-        eDatePart.DayOfNthWeekOfMonth: lambda series : cDateTime_Helper.get_week_of_month(series) * 7 + series.dt.dayofweek
+        eDatePart.DayOfNthWeekOfMonth: lambda series : cDateTime_Helper.get_week_of_month(series) * 7 + series.dt.day_of_week
     }
 
     def get_date_time_computer(iDatePart):
