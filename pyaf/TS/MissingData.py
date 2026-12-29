@@ -74,17 +74,17 @@ class cMissingDataImputer:
             iInputDS[iSignal] = lSignal
             
         elif(lMethod == "Constant"):
-            lSignal = iInputDS[iSignal].fillna(self.mOptions.mMissingDataOptions.mConstant, method=None)
+            lSignal = iInputDS[iSignal].fillna(self.mOptions.mMissingDataOptions.mConstant)
             iInputDS[iSignal] = lSignal
             
         elif(lMethod == "Mean"):
             lMean = iInputDS[iSignal].mean()
-            lSignal = iInputDS[iSignal].fillna(lMean, method=None)
+            lSignal = iInputDS[iSignal].fillna(lMean)
             iInputDS[iSignal] = lSignal
             
         elif(lMethod == "Median"):
             lMedian = iInputDS[iSignal].median()
-            lSignal = iInputDS[iSignal].fillna(lMedian, method=None)
+            lSignal = iInputDS[iSignal].fillna(lMedian)
             iInputDS[iSignal] = lSignal
             
         elif(lMethod == "PreviousValue"):
