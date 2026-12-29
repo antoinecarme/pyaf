@@ -1,7 +1,7 @@
 #     #####             ####   ######       PyAF
 #     ##  ##  ##   ##  ##  ##  ##           Python Automatic Forecasting
 #     #####    ## ##   ######  ####   
-#     ##        ##     ##  ##  ##           Version 5.x
+#     ##        ##     ##  ##  ##           Version 6.x
 #     ##       ##      ##  ##  ##           https://github.com/antoinecarme/pyaf
 #             ##
 # SPDX-FileCopyrightText: Copyright (c) (2017-) Antoine CARME <Antoine.Carme@outlook.com>
@@ -18,7 +18,7 @@ check_python_version_for_pyaf()
 
 from . import ForecastEngine, HierarchicalForecastEngine
 
-__version__ = '5.0'
+__version__ = '6.0-rc1'
 
 def activate_timer_logging():
     import pyaf.TS.Utils as tsutil
