@@ -85,7 +85,7 @@ class cCroston_Model(tsar.cAbstractAR):
             # Avoid warnings from statsmodels for constant signals 
             return x.mean() + np.zeros_like(x)
         from statsmodels.tsa.api import SimpleExpSmoothing
-        lSES = SimpleExpSmoothing(x).fit(smoothing_level=alpha, optimized=False)
+        lSES = SimpleExpSmoothing(x, initialization_method="estimated").fit(smoothing_level=alpha, optimized=False)
         y = lSES.fittedvalues
         return y
 
