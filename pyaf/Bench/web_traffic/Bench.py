@@ -63,7 +63,7 @@ class cDataExtractor:
         self.mOriginalData = pd.read_csv(filename)
         self.mOriginalDataTransposed = self.mOriginalData.drop('Page' , axis=1).transpose()
         self.mOriginalDataTransposed = self.mOriginalDataTransposed.reset_index()
-        self.mOriginalDataTransposed.sort_values(by='index', inplace=True)
+        self.mOriginalDataTransposed = self.mOriginalDataTransposed.sort_values(by='index')
         self.mDate_var = self.mOriginalDataTransposed['index'].apply(lambda x : datetime.datetime.strptime(x, "%Y-%m-%d"))
         self.parse_project_data()
         for (name, project) in self.mProjectDataByName.items():

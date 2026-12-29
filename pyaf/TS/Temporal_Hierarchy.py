@@ -62,7 +62,7 @@ class cTemporalHierarchy (sighier.cSignalHierarchy):
         logger = tsutil.get_pyaf_hierarchical_logger();
         N = len(df.columns)
         df1 = df[[self.mDateColumn, self.mSignal]].copy()
-        df1.set_index(self.mDateColumn, inplace=True, drop=False)
+        df1 = df1.set_index(self.mDateColumn, drop=False)
         
         # df1.info()
         lPrefix = "TH"
@@ -94,7 +94,7 @@ class cTemporalHierarchy (sighier.cSignalHierarchy):
         logger = tsutil.get_pyaf_hierarchical_logger();
         N = len(df.columns)
         df1 = df[[self.mDateColumn, self.mSignal]].copy()
-        df1.set_index(self.mDateColumn, inplace=True, drop=False)
+        df1 = df1.set_index(self.mDateColumn, drop=False)
         
         # df1.info()
         lPrefix = "TH"

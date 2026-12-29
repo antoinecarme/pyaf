@@ -84,15 +84,14 @@ class cModelSelector_Voting:
         lBestPerf = self.mTrPerfDetails[ lIndicator ].max();
         # allow a loss of one point (0.01 of MAPE) if complexity is reduced.
         assert(not np.isnan(lBestPerf))
-        self.mTrPerfDetails.sort_values(by=[lIndicator, 'Complexity', 'Model'] ,
-                                        ascending=[False, False, True],
-                                        inplace=True);
+        self.mTrPerfDetails = self.mTrPerfDetails.sort_values(by=[lIndicator, 'Complexity', 'Model'] ,
+                                                              ascending=[False, False, True])
         self.mTrPerfDetails = self.mTrPerfDetails.reset_index(drop=True);
         if(self.mOptions.mDebugPerformance):
             self.dump_all_model_perfs_as_json()
         lTol = 0.99
         lInterestingModels = self.mTrPerfDetails[self.mTrPerfDetails[lIndicator] >= (lBestPerf * lTol)].reset_index(drop=True);
-        lInterestingModels.sort_values(by=['Complexity'] , ascending=[False], inplace=True)
+        lInterestingModels = lInterestingModels.sort_values(by=['Complexity'] , ascending=[False])
         # tsutil.print_pyaf_detailed_info(self.mTransformList);
         # tsutil.print_pyaf_detailed_info(self.mPerfsByModel);
         self.mBestModelName = lInterestingModels['DetailedFormula'].iloc[0]
@@ -117,9 +116,8 @@ class cModelSelector_Voting:
         lHigherIsBetter = tsperf.cPerf.higher_values_are_better(self.mOptions.mModelSelection_Criterion)
         if(lHigherIsBetter):
             lBestPerf = lPerfByCategory_df[ lIndicator ].max();
-        lPerfByCategory_df.sort_values(by=[lIndicator, 'Category'] ,
-                                ascending=[not lHigherIsBetter, True],
-                                inplace=True);
+        lPerfByCategory_df = lPerfByCategory_df.sort_values(by=[lIndicator, 'Category'] ,
+                                                            ascending=[not lHigherIsBetter, True])
         lPerfByCategory_df = lPerfByCategory_df.reset_index(drop=True);
         tsutil.print_pyaf_detailed_info("CROSS_VAL_PERF", [row for row in lPerfByCategory_df.itertuples(name='CV')][:5])
                 
@@ -134,7 +132,7 @@ class cModelSelector_Voting:
         lInterestingCategories = list(lInterestingCategories_df['Category'].unique())
         self.mTrPerfDetails['IC'] = self.mTrPerfDetails['Category'].apply(lambda x :1 if x in lInterestingCategories else 0) 
         lInterestingModels = self.mTrPerfDetails[self.mTrPerfDetails['IC'] == 1].copy()
-        lInterestingModels.sort_values(by=['Complexity'] , ascending=True, inplace=True)
+        lInterestingModels = lInterestingModels.sort_values(by=['Complexity'] , ascending=True)
         # tsutil.print_pyaf_detailed_info(self.mTransformList);
         # tsutil.print_pyaf_detailed_info(lInterestingModels.head());
         lBestName = lInterestingModels['DetailedFormula'].iloc[0];

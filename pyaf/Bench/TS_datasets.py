@@ -416,8 +416,6 @@ def load_NN5():
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/NN5-Final-Dataset.csv"
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
     tsspec.mFullDataset['Day'] = tsspec.mFullDataset['Day'].apply(lambda x : datetime.datetime.strptime(x, "%d-%b-%y"))
-    # tsspec.mFullDataset = tsspec.mFullDataset
-    # tsspec.mFullDataset.fillna(method = "ffill", inplace = True);
     tsspec.mHorizon = {};
     for sig in tsspec.mFullDataset.columns:
         tsspec.mHorizon[sig] = 56
@@ -440,7 +438,6 @@ def load_NN3_part1():
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/NN3-Final-Dataset-part1.csv"
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
     tsspec.mFullDataset['Date'] = np.arange(0, tsspec.mFullDataset.shape[0])
-    #    tsspec.mFullDataset.fillna(method = "ffill", inplace = True);
     tsspec.mHorizon = {};
     for sig in tsspec.mFullDataset.columns:
         tsspec.mHorizon[sig] = 18
@@ -460,7 +457,6 @@ def load_NN3_part2():
     trainfile = "data/NN3-Final-Dataset-part2.csv"
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
     tsspec.mFullDataset['Date'] = np.arange(0, tsspec.mFullDataset.shape[0])
-#    tsspec.mFullDataset.fillna(method = "ffill", inplace = True);
     #df_test = tsspec.mFullDataset.tail(tsspec.mHorizon);
     df_train = tsspec.mFullDataset
     tsspec.mHorizon = {};
@@ -533,8 +529,8 @@ def load_M1_comp() :
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N Obs', 'Seasonality', 'NF', 'Type', 'Starting date', 'Category'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N Obs', 'Seasonality', 'NF', 'Type', 'Starting date', 'Category'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
     tsspec.mFullDataset['Date'] = range(0 , tsspec.mFullDataset.shape[0])
@@ -559,8 +555,8 @@ def load_M2_comp() :
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'Seasonality', 'Starting Date', 'Ending Date'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'Seasonality', 'Starting Date', 'Ending Date'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -586,8 +582,8 @@ def load_M3_Y_comp() :
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Unnamed: 5'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Unnamed: 5'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -614,8 +610,8 @@ def load_M3_Q_comp() :
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Quarter'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Quarter'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -641,8 +637,8 @@ def load_M3_M_comp() :
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Month'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Month'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -670,8 +666,8 @@ def load_M3_Other_comp() :
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Category', 'Unnamed: 4', 'Unnamed: 5'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Category', 'Unnamed: 4', 'Unnamed: 5'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -752,8 +748,8 @@ def load_yahoo_stock_price(symbol_list_key, stock , iLocal = True, YAHOO_LINKS_D
     tsspec.mFullDataset[stock] = df_train['Close'].apply(float);
     tsspec.mFullDataset['Date'] = df_train['Date'].apply(lambda x : datetime.datetime.strptime(x, "%Y-%m-%d"))
 #    print(tsspec.mFullDataset.head());
-    tsspec.mFullDataset.sort_values(by = 'Date' , ascending=True, inplace=True)
-    tsspec.mFullDataset.reset_index(inplace = True, drop=True);
+    tsspec.mFullDataset = tsspec.mFullDataset.sort_values(by = 'Date' , ascending=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.reset_index();
 #    print(tsspec.mFullDataset.head());
     tsspec.mTimeVar = "Date";
     tsspec.mSignalVar = stock;

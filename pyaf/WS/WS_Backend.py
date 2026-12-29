@@ -62,7 +62,7 @@ class cWSModel:
         self.mFullDataFrame = pd.read_csv(self.mCSVFile, sep=r',', engine='python', nrows=1000);
         self.guess_Columns_if_needed();
         self.mFullDataFrame[self.mTimeVar] = self.mFullDataFrame[self.mTimeVar].apply(self.convert_string_to_date);
-        self.mFullDataFrame.sort_values(by = self.mTimeVar, inplace = True);
+        self.mFullDataFrame = self.mFullDataFrame.sort_values(by = self.mTimeVar);
         self.mExogenousDataFrame = None;
         self.mExogenousVariables = None;
         if(self.mExogenousDataFile is not None):

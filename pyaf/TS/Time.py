@@ -138,7 +138,6 @@ class cTimeInfo:
         # tsutil.print_pyaf_detailed_info(self.mSignalFrame[self.mTime].head());
         lEstim = self.mSplit.getEstimPart(self.mSignalFrame)
         lTimeBefore = lEstim[self.mTime].shift(1);
-        # lTimeBefore.fillna(self.mTimeMin, inplace=True)
         N = lEstim.shape[0];
         if(N == 1):
             if(self.isPhysicalTime()):

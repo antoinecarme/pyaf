@@ -122,7 +122,7 @@ class cExogenousInfo:
                                      how='left',
                                      left_on=self.mDateVariable,
                                      right_on=lExogDate);
-        lCompleteEncoded.fillna(0.0, inplace=True);
+        lCompleteEncoded = lCompleteEncoded.fillna(0.0);
         assert(lCompleteEncoded.shape[0] == N)
         
         df2 = df.merge(lCompleteEncoded,
@@ -152,7 +152,7 @@ class cExogenousInfo:
         # single precision here ...
         lStandardized = (lSeries - lExogStats[0])/ lExogStats[1];
         lStandardized = lStandardized.astype(np.float32);
-        lStandardized.fillna(np.float32(0.0), inplace=True);
+        lStandardized = lStandardized.fillna(np.float32(0.0));
         lEncodedVars[exog] = lStandardized
         return lEncodedVars
 

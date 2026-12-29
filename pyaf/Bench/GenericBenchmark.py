@@ -167,7 +167,7 @@ class cGeneric_OneSignal_Tester:
     def computeModelPerfOnTraining(self, iModel):
         lPerfData = pd.DataFrame()
         lPerfData = lPerfData.append(iModel.mSignalDecomposition.mTrPerfDetailsBySignal[self.mSignal])
-        lPerfData.reset_index(inplace = True)
+        lPerfData = lPerfData.reset_index()
         #lPerfData.plot.line('level_0', 'ForecastMAPE')
         self.mTrainPerfData[iSignal] = lPerfData;
 
