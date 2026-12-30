@@ -528,9 +528,9 @@ def load_M1_comp() :
     tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
-    print(tsspec.mFullDataset.columns)
-    tsspec.mFullDataset.info()
-    print(tsspec.mFullDataset.head(10))
+    # print(tsspec.mFullDataset.columns)
+    # tsspec.mFullDataset.info()
+    # print(tsspec.mFullDataset.head(10))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N Obs', 'Seasonality', 'NF', 'Type', 'Starting date', 'Category'], axis=1);
