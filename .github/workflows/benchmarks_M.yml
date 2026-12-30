@@ -1,8 +1,10 @@
 name: PyAF Benchmarks. M-Competition (M1 + M2 + M3 + M4)
 
 on:
-  push:
-
+  schedule:
+    - cron: "0 3 * * SUN,WED" # Minute Hour Day-of-Month Month Day-of-Week (UTC)
+  workflow_dispatch: # Optional: lets you trigger it manually from the Actions tab
+  
 permissions:
   contents: read
 
@@ -93,13 +95,13 @@ jobs:
       - name: Build test logs artifacts
         uses: actions/upload-artifact@v6
         with:
-          name: bench-test-report
+          name: M-bench-test-report
           path: logs/
 
       - name: Build test outputs (forecast outputs + images + notebooks)
         uses: actions/upload-artifact@v6
         with:
-          name: bench-test-output
+          name: M-bench-test-output
           path: outputs/
 
       - name: Changed Logs
