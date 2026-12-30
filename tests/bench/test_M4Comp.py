@@ -19,5 +19,5 @@ with warnings.catch_warnings():
     warnings.simplefilter("error")
     # tester7.testSignals('ECON0137')
     # tester7.testSignal('ECON0299')
-    tester7.testAllSignals()
-    # tester7.run_multiprocessed(20);
+    # tester7.testAllSignals()
+    tester7.run_multiprocessed();
