@@ -524,9 +524,13 @@ def load_M1_comp() :
     tsspec.mName = "M1_COMP";
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M1.csv"
 
-    tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0);
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
+    print(tsspec.mFullDataset.columns)
+    tsspec.mFullDataset.info()
+    print(tsspec.mFullDataset.head(10))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N Obs', 'Seasonality', 'NF', 'Type', 'Starting date', 'Category'], axis=1);
@@ -551,6 +555,7 @@ def load_M2_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M2.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
@@ -578,6 +583,7 @@ def load_M3_Y_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Yearly.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
@@ -606,6 +612,7 @@ def load_M3_Q_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Quarterly.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
@@ -633,6 +640,7 @@ def load_M3_M_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Monthly.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
@@ -662,6 +670,7 @@ def load_M3_Other_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Other.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
@@ -693,6 +702,7 @@ def load_M4_comp(iType = None) :
     # trainfile = "data/M4Comp/M4Comp_" + iType + ".csv.gz"
 
     df_full = pd.read_csv(trainfile, sep=',', header=0, engine='python', compression='gzip');
+    df_full = df_full.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     lHorizons = df_full[['H' , 'ID']].copy();
     lHorizons['ID'] = lHorizons['ID'].apply(lambda x  : x.replace(" ", ""));
     lHorizons['H'] = lHorizons['H'].apply(lambda x  : int(x))
