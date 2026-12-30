@@ -1,4 +1,4 @@
-name: PyAF Benchmarks. M-Competition (M1 + M2 + M3 + M4)
+name: PyAF Benchmarks. M3-Competition
 
 on:
   schedule:
@@ -62,17 +62,6 @@ jobs:
           python tests/func/test_ozone.py
           python tests/func/test_air_passengers.py
 
-      - name: M1 Competition
-        env:
-          NUMEXPR_MAX_THREADS: "6"
-        run: |
-          python tests/bench/test_M1Comp.py
-
-      - name: M2 Competition
-        env:
-          NUMEXPR_MAX_THREADS: "6"
-        run: |
-          python tests/bench/test_M2Comp.py
 
       - name: M3 Competition
         env:
@@ -80,11 +69,6 @@ jobs:
         run: |
           python tests/bench/test_M3Comp.py
 
-      - name: M4 Competition
-        env:
-          NUMEXPR_MAX_THREADS: "6"
-        run: |
-          python tests/bench/test_M4Comp.py
 
       - name: Error Summary
         run: |
