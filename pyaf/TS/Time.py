@@ -70,7 +70,6 @@ class cTimeInfo:
         self.checkDateTypesForNewDataset(df);
         # new row
         lNextTime = self.nextTime(df, 1)
-        lNextRowNumber = df.index.max() + 1
         lNextValues = {
             self.mRowNumberColumn : df.shape[0] + 1,
             self.mTime : lNextTime,
@@ -93,7 +92,6 @@ class cTimeInfo:
                 
         df1 = pd.DataFrame(lNewColumns)
         # Goal here : profiling/perf. Avoid reindexing. Keep this as the last op.
-        df1.index = df.index.tolist() + [lNextRowNumber]
         return df1;
 
 
