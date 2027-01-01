@@ -416,8 +416,6 @@ def load_NN5():
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/NN5-Final-Dataset.csv"
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
     tsspec.mFullDataset['Day'] = tsspec.mFullDataset['Day'].apply(lambda x : datetime.datetime.strptime(x, "%d-%b-%y"))
-    # tsspec.mFullDataset = tsspec.mFullDataset
-    # tsspec.mFullDataset.fillna(method = "ffill", inplace = True);
     tsspec.mHorizon = {};
     for sig in tsspec.mFullDataset.columns:
         tsspec.mHorizon[sig] = 56
@@ -440,7 +438,6 @@ def load_NN3_part1():
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/NN3-Final-Dataset-part1.csv"
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
     tsspec.mFullDataset['Date'] = np.arange(0, tsspec.mFullDataset.shape[0])
-    #    tsspec.mFullDataset.fillna(method = "ffill", inplace = True);
     tsspec.mHorizon = {};
     for sig in tsspec.mFullDataset.columns:
         tsspec.mHorizon[sig] = 18
@@ -460,7 +457,6 @@ def load_NN3_part2():
     trainfile = "data/NN3-Final-Dataset-part2.csv"
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
     tsspec.mFullDataset['Date'] = np.arange(0, tsspec.mFullDataset.shape[0])
-#    tsspec.mFullDataset.fillna(method = "ffill", inplace = True);
     #df_test = tsspec.mFullDataset.tail(tsspec.mHorizon);
     df_train = tsspec.mFullDataset
     tsspec.mHorizon = {};
@@ -528,13 +524,17 @@ def load_M1_comp() :
     tsspec.mName = "M1_COMP";
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M1.csv"
 
-    tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0);
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
+    # print(tsspec.mFullDataset.columns)
+    # tsspec.mFullDataset.info()
+    # print(tsspec.mFullDataset.head(10))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N Obs', 'Seasonality', 'NF', 'Type', 'Starting date', 'Category'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N Obs', 'Seasonality', 'NF', 'Type', 'Starting date', 'Category'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
     tsspec.mFullDataset['Date'] = range(0 , tsspec.mFullDataset.shape[0])
@@ -555,12 +555,13 @@ def load_M2_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M2.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'Seasonality', 'Starting Date', 'Ending Date'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'Seasonality', 'Starting Date', 'Ending Date'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -582,12 +583,13 @@ def load_M3_Y_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Yearly.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Unnamed: 5'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Unnamed: 5'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -610,12 +612,13 @@ def load_M3_Q_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Quarterly.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Quarter'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Quarter'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -637,12 +640,13 @@ def load_M3_M_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Monthly.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Month'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Starting Year' , 'Category' , 'Starting Month'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -666,12 +670,13 @@ def load_M3_Other_comp() :
     trainfile = "https://raw.githubusercontent.com/antoinecarme/pyaf/master/data/M3_Other.csv"
 
     tsspec.mFullDataset = pd.read_csv(trainfile, sep='\t', header=0, engine='python');
+    tsspec.mFullDataset = tsspec.mFullDataset.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     tsspec.mHorizons = tsspec.mFullDataset[['NF' , 'Series']].copy();
     tsspec.mHorizons['Series'] = tsspec.mHorizons['Series'].apply(lambda x  : x.replace(" ", ""))
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Series']
     tsspec.mFullDataset['Index'] = tsspec.mFullDataset['Index'].apply(lambda x  : x.replace(" ", ""))
-    tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Category', 'Unnamed: 4', 'Unnamed: 5'], axis=1, inplace=True);
-    tsspec.mFullDataset.set_index(['Index'], inplace=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.drop(['Series', 'N', 'NF', 'Category', 'Unnamed: 4', 'Unnamed: 5'], axis=1);
+    tsspec.mFullDataset = tsspec.mFullDataset.set_index(['Index'])
 
     tsspec.mFullDataset = tsspec.mFullDataset.T
     tsspec.mFullDataset.reindex()
@@ -697,6 +702,7 @@ def load_M4_comp(iType = None) :
     # trainfile = "data/M4Comp/M4Comp_" + iType + ".csv.gz"
 
     df_full = pd.read_csv(trainfile, sep=',', header=0, engine='python', compression='gzip');
+    df_full = df_full.copy() # defragment. https://github.com/pandas-dev/pandas/issues/9729
     lHorizons = df_full[['H' , 'ID']].copy();
     lHorizons['ID'] = lHorizons['ID'].apply(lambda x  : x.replace(" ", ""));
     lHorizons['H'] = lHorizons['H'].apply(lambda x  : int(x))
@@ -752,8 +758,8 @@ def load_yahoo_stock_price(symbol_list_key, stock , iLocal = True, YAHOO_LINKS_D
     tsspec.mFullDataset[stock] = df_train['Close'].apply(float);
     tsspec.mFullDataset['Date'] = df_train['Date'].apply(lambda x : datetime.datetime.strptime(x, "%Y-%m-%d"))
 #    print(tsspec.mFullDataset.head());
-    tsspec.mFullDataset.sort_values(by = 'Date' , ascending=True, inplace=True)
-    tsspec.mFullDataset.reset_index(inplace = True, drop=True);
+    tsspec.mFullDataset = tsspec.mFullDataset.sort_values(by = 'Date' , ascending=True)
+    tsspec.mFullDataset = tsspec.mFullDataset.reset_index();
 #    print(tsspec.mFullDataset.head());
     tsspec.mTimeVar = "Date";
     tsspec.mSignalVar = stock;

@@ -150,7 +150,7 @@ class cMovingAverageTrend(cAbstractTrend):
 
     def compute(self, df):
         Y_pred = df[self.mSignal].shift(1).rolling(self.mWindow).mean().ffill();
-        Y_pred.fillna(self.mMean , inplace=True)
+        Y_pred = Y_pred.fillna(self.mMean)
         return Y_pred
 
     def dump_values(self):
@@ -173,7 +173,7 @@ class cMovingMedianTrend(cAbstractTrend):
 
     def compute(self, df):
         Y_pred = df[self.mSignal].shift(1).rolling(self.mWindow).median().ffill();
-        Y_pred.fillna(self.mMean , inplace=True)
+        Y_pred = Y_pred.fillna(self.mMean)
         return Y_pred
 
     def dump_values(self):

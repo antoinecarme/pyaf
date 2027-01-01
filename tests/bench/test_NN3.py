@@ -8,13 +8,13 @@ import warnings
 tester1 = tNN3.cNN_Tester(tsds.load_NN3_part1() , "NN3_PART_1");
 with warnings.catch_warnings():
     warnings.simplefilter("error")
-    tester1.testSignals('NN3-059')
+    # tester1.testSignals('NN3-059')
     # tester1.testAllSignals()
-    # tester1.run_multiprocessed();
+    tester1.run_multiprocessed();
 
 tester2 = tNN3.cNN_Tester(tsds.load_NN3_part2() , "NN3_PART_2");
 with warnings.catch_warnings():
     warnings.simplefilter("error")
-    tester2.testSignals('NN3_103')
+    # tester2.testSignals('NN3_103')
     # tester2.testAllSignals()
-    # tester2.run_multiprocessed();
+    tester2.run_multiprocessed();

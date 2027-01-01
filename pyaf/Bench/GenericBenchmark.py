@@ -167,7 +167,7 @@ class cGeneric_OneSignal_Tester:
     def computeModelPerfOnTraining(self, iModel):
         lPerfData = pd.DataFrame()
         lPerfData = lPerfData.append(iModel.mSignalDecomposition.mTrPerfDetailsBySignal[self.mSignal])
-        lPerfData.reset_index(inplace = True)
+        lPerfData = lPerfData.reset_index()
         #lPerfData.plot.line('level_0', 'ForecastMAPE')
         self.mTrainPerfData[iSignal] = lPerfData;
 
@@ -428,6 +428,8 @@ class cGeneric_Tester:
 
 
     def run_multiprocessed(self, nbprocesses = None):
+        if(sys.platform != "win32"):
+            mp.set_start_method("fork", force=True)
         if(nbprocesses is None):
             nbprocesses = (mp.cpu_count() * 3) // 4;
         series = list(self.mTSSpecPerSignal.keys())

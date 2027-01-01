@@ -8,7 +8,7 @@ import pyaf.ForecastEngine as autof
 uri = "http://raw.githubusercontent.com/antoinecarme/TimeSeriesData/master/YahooFinance/nasdaq/yahoo_AAPL.csv"
 
 df = pd.read_csv(uri)
-df.Date = df.Date.values.astype('datetime64[D]')
+df.Date = df.Date.values.astype('datetime64[ns]')
 df = df.sort_values(by = 'Date' , ascending=True)
 df.Date.dtype
 

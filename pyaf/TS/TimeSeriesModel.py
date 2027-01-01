@@ -288,7 +288,7 @@ class cTimeSeriesModel:
             df2[lPrefix + 'TransformedResidue'] =  lSignal - df2[lPrefix + 'TransformedForecast']
             lOriginalSignal = df2[self.mOriginalSignal]
             df2[lPrefix2 + 'Residue'] =  lOriginalSignal - df2[lPrefix2 + 'Forecast']
-        df2.reset_index(drop=True, inplace=True);
+        df2 = df2.reset_index(drop=True);
         return df2;
 
 
@@ -473,7 +473,7 @@ class cTimeSeriesModel:
         lForecastColumn = lPrefix + 'Forecast';
         lTime = self.mTimeInfo.mTime;            
         self.mTimeInfo.mSplit.add_dataset_indicators(lOutput)
-        lOutput.set_index(lTime, inplace=True, drop=False);
+        lOutput = lOutput.set_index(lTime, drop=False);
         # tsutil.print_pyaf_detailed_info(lOutput[lTime].dtype);
 
         # Add more informative title for this plot.  Investigate Model Esthetics for PyAF #212 
@@ -529,7 +529,7 @@ class cTimeSeriesModel:
         lForecastColumn = lPrefix + 'Forecast';
         lTime = self.mTimeInfo.mTime;
         self.mTimeInfo.mSplit.add_dataset_indicators(lOutput)
-        lOutput.set_index(lTime, inplace=True, drop=False);
+        lOutput = lOutput.set_index(lTime, drop=False);
         # Add more informative title for this plot.  Investigate Model Esthetics for PyAF #212 
         lTitle = self.get_title_details_for_plots("Prediction Intervals")
         return tsplot.prediction_interval_plot_as_png_base64(lOutput,
